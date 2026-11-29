@@ -16,4 +16,4 @@ export const firebaseConfig = {
 // The admin account. It does not need to be a real email address.
 // Create it in Firebase: Authentication > Users > Add user, and set the password THERE.
 // Never write the password in this file.
-export const ADMIN_EMAIL = "admin@anecdotes-e.com";
+export const ADMIN_EMAIL = "nexpageph@gmail.com";
