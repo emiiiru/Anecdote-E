@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anecdotes-E</title>
+  <meta name="description" content="Anecdotes-E: news, announcements and updates about our Pages and Courses.">
+  <meta name="theme-color" content="#06141B">
+
+  <!-- Site icon (shows in the browser tab, bookmarks and the phone home screen) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="icon-512.png" sizes="512x512">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR / NAV ============ -->
+<header class="topbar">
+  <div class="topbar-in pad">
+    <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#home">Anecdotes<b>-E</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-head"><a class="brand" href="#home">Anecdotes<b>-E</b></a></div>
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contacts" data-nav="contacts">Contacts</a>
+      <a href="#new" data-nav="new">New</a>
+    </nav>
+  </div>
+</header>
+<div class="overlay" id="overlay"></div>
+
+<!-- ============ ADMIN BAR (only visible after login) ============ -->
+<div class="adminbar" id="adminBar" hidden>
+  <div class="adminbar-in pad">
+    <span class="pill-label">Admin mode</span>
+    <span class="admin-stats" id="adminStats"></span>
+    <div class="admin-actions">
+      <button class="btn small" id="btnNewPost">+ New Post</button>
+      <button class="btn small ghost" id="btnFeatured">Featured Images</button>
+      <button class="btn small ghost" id="btnEditAbout">Edit About</button>
+      <button class="btn small danger" id="btnLogout">Logout</button>
+    </div>
+  </div>
+</div>
+
+<main class="pad">
+  <div class="notice" id="setupNotice" hidden>
+    <b>Firebase is not connected yet.</b> Open <code>firebase-config.js</code> and paste your Firebase config. See README.md.
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Anecdotes-E</p>
+        <h1>What's New?</h1>
+        <p class="lead">The latest news, announcements and updates. The newest post is always on top.</p>
+      </div>
+      <div class="slider" aria-label="Featured images">
+        <div class="slides" id="slides"></div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <!-- ============ SINGLE POST ============ -->
+  <section class="view" id="view-post" hidden>
+    <a href="#home" class="back">← Back to all posts</a>
+    <div id="postDetail"></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view" id="view-about" hidden>
+    <h1 class="page-title">About</h1>
+    <div class="card prose" id="aboutText"></div>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="view" id="view-contacts" hidden>
+    <h1 class="page-title">Contacts</h1>
+    <div class="card contact">
+      <p>For questions, suggestions or anything else, send us an email:</p>
+      <span class="mailtext">nexpageph@gmail.com</span>
+      <div class="contact-actions">
+        <a class="btn big" href="mailto:nexpageph@gmail.com">Send an email</a>
+        <button class="btn big ghost" id="copyMail" type="button">Copy email</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEW (To Do List) ============ -->
+  <section class="view" id="view-new" hidden>
+    <h1 class="page-title">To Do List</h1>
+    <form class="todo-form" id="todoForm" hidden>
+      <input type="text" id="todoInput" placeholder="Add a task..." maxlength="200" required>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <ul class="todos" id="todos"></ul>
+  </section>
+</main>
+
+<footer class="footer pad">
+  <span>© <span id="year"></span> Anecdotes-E</span>
+  <span class="visits" id="visits" title="Total visits"></span>
+  <a href="#admin" id="adminLink">Admin</a>
+</footer>
+
+<!-- ============ DIALOGS ============ -->
+<dialog id="loginDialog">
+  <form id="loginForm" class="dlg">
+    <h2>Admin Login</h2>
+    <p class="muted">Enter the admin password. You will be asked for it every time the page is opened.</p>
+    <label for="loginPass">Password
+      <input type="password" id="loginPass" autocomplete="current-password" required>
+    </label>
+    <p class="error" id="loginError" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn">Login</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="postDialog">
+  <form id="postForm" class="dlg">
+    <h2 id="postDlgTitle">New Post</h2>
+    <label for="postTitle">Title
+      <input type="text" id="postTitle" maxlength="140" placeholder="e.g. School Calendar 2026 December" required>
+    </label>
+    <label for="postTag">Tag (optional)
+      <input type="text" id="postTag" maxlength="30" placeholder="Enter your Tag">
+    </label>
+    <label for="postBody">Content
+      <textarea id="postBody" rows="8" placeholder="Write the post content here..." required></textarea>
+    </label>
+    <div class="img-pick">
+      <div class="img-head">
+        <label class="btn ghost small" for="postImage">+ Add Images</label>
+        <input type="file" id="postImage" accept="image/*" multiple hidden>
+        <span class="muted" id="imgCount">0 / 10</span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <p class="error" id="postError" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="postSave">Publish</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="featuredDialog">
+  <form id="featuredForm" class="dlg">
+    <h2>Featured Images</h2>
+    <p class="muted">Three images that slide automatically on the Home page, one every 5 seconds.</p>
+    <div class="feat-grid" id="featGrid"></div>
+    <p class="error" id="featError" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="featSave">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="aboutDialog">
+  <form id="aboutForm" class="dlg">
+    <h2>Edit About</h2>
+    <label for="aboutInput">Content
+      <textarea id="aboutInput" rows="10"></textarea>
+    </label>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="lightbox" class="lightbox">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <button type="button" class="btn small ghost" id="lbPrev">‹ Previous</button>
+    <span id="lbCount"></span>
+    <button type="button" class="btn small ghost" id="lbNext">Next ›</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
