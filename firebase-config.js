@@ -1,16 +1,16 @@
 // ============================================================
 //  Anecdotes-E  -  Firebase settings
-//  Replace every "YOUR_..." value with the config from your Firebase project.
+//  These values come from the "anecdotes-e" Firebase project.
 //  (Project settings > General > Your apps > Web app > SDK setup and configuration)
 //  These values are safe to publish. Access is protected by the Firestore rules in README.md.
 // ============================================================
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCESVEDC7xRB63YcSDBen8tB0WOJGyIRI4",
+  authDomain: "anecdotes-e.firebaseapp.com",
+  projectId: "anecdotes-e",
+  storageBucket: "anecdotes-e.firebasestorage.app",
+  messagingSenderId: "7612206470",
+  appId: "1:7612206470:web:a8a31adf04349e6fa23007"
 };
 
 // The admin account. It does not need to be a real email address.
